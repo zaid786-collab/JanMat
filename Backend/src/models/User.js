@@ -1,0 +1,59 @@
+
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema(
+    {
+        name: {
+            type: String,
+            required: true,
+            trim: true
+        },
+
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+            lowercase: true,
+            trim: true
+        },
+
+        password: {
+            type: String,
+            required: true
+        },
+
+        voterId: {
+            type: String,
+            required: true,
+            unique: true,
+            uppercase: true,
+            trim: true
+        },
+
+        constituency: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Constituency",
+            required: function () {
+                return this.role === "voter";
+            }
+        },
+
+        role: {
+            type: String,
+            enum: ["voter", "admin"],
+            default: "voter"
+        },
+
+        isEmailVerified: {
+            type: Boolean,
+            default: false
+        }
+    },
+    {
+        timestamps: true
+    }
+);
+
+const User = mongoose.model("User", userSchema);
+
+export default User;
