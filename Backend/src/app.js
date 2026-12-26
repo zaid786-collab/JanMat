@@ -11,6 +11,8 @@ import candidateRoutes from "./routes/candidateRoute.js";
 
 import votingRoutes from "./routes/votingRoutes.js";
 
+import resultRoutes from "./routes/resultRoutes.js";
+
 const app = express();
 
 app.use(helmet());
@@ -28,6 +30,8 @@ app.use("/api/elections", electionRoutes);
 app.use("/api/candidates",candidateRoutes);
 
 app.use("/api/voting",votingRoutes);
+
+app.use("/api/results", resultRoutes);
 
 app.get("/health", (req,res) => {
     res.status(200).json({
