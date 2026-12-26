@@ -7,6 +7,10 @@ import constituencyRoutes from "./routes/constituencyRoutes.js";
 
 import electionRoutes from "./routes/electionRoutes.js";
 
+import candidateRoutes from "./routes/candidateRoute.js";
+
+import votingRoutes from "./routes/votingRoutes.js";
+
 const app = express();
 
 app.use(helmet());
@@ -20,6 +24,10 @@ app.use(morgan("dev"));
 app.use("/api/constituencies", constituencyRoutes);
 
 app.use("/api/elections", electionRoutes);
+
+app.use("/api/candidates",candidateRoutes);
+
+app.use("/api/voting",votingRoutes);
 
 app.get("/health", (req,res) => {
     res.status(200).json({
