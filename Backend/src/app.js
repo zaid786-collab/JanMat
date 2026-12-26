@@ -5,6 +5,8 @@ import morgan from "morgan";
 
 import constituencyRoutes from "./routes/constituencyRoutes.js";
 
+import electionRoutes from "./routes/electionRoutes.js";
+
 const app = express();
 
 app.use(helmet());
@@ -16,6 +18,8 @@ app.use(express.json());
 app.use(morgan("dev"));
 
 app.use("/api/constituencies", constituencyRoutes);
+
+app.use("/api/elections", electionRoutes);
 
 app.get("/health", (req,res) => {
     res.status(200).json({
